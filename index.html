@@ -605,11 +605,30 @@
     });
   });
 
-  // Appointment form (no backend — confirms locally)
+  // Appointment form: opens WhatsApp with a ready-written message
   document.getElementById('apptForm').addEventListener('submit', function(e){
     e.preventDefault();
-    document.getElementById('formMsg').textContent = "Thank you — we'll reach out shortly to confirm your appointment.";
-    this.reset();
+    const businessNumber = '886932026425';
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact-method').value.trim();
+    const interest = document.getElementById('interest').value;
+
+    const message = [
+      'Hello Marvel,',
+      '',
+      'I would like to request an appointment.',
+      '',
+      'Name: ' + name,
+      'Phone or email: ' + contact,
+      'Interested in: ' + interest,
+      '',
+      'Please let me know a suitable time for a viewing.',
+      '',
+      'Thank you.'
+    ].join('\n');
+
+    document.getElementById('formMsg').textContent = 'Please tap Send in WhatsApp to complete your request.';
+    window.location.href = 'https://wa.me/' + businessNumber + '?text=' + encodeURIComponent(message);
   });
 </script>
 
